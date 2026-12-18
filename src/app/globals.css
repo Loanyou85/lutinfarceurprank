@@ -17,7 +17,7 @@
   --font-sans: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  --radius-card: 1.5rem;
+  --radius-card: 1.25rem;
 }
 
 :root {
@@ -25,7 +25,9 @@
 }
 
 html {
-  background: var(--color-night);
+  background:
+    radial-gradient(120% 60% at 50% -10%, #1d3366 0%, rgba(15, 27, 51, 0) 60%),
+    var(--color-night);
   color: var(--color-cream);
   -webkit-tap-highlight-color: transparent;
   text-size-adjust: 100%;
@@ -36,10 +38,6 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   min-height: 100svh;
-  background:
-    radial-gradient(120% 60% at 50% -10%, #1d3366 0%, rgba(15, 27, 51, 0) 60%),
-    var(--color-night);
-  background-attachment: fixed;
 }
 
 h1,
@@ -76,7 +74,7 @@ a {
     gap: 0.6rem;
     min-height: 3.5rem; /* 56 px */
     padding: 0.85rem 1.75rem;
-    border-radius: 999px;
+    border-radius: 14px;
     font-weight: 700;
     font-size: 1.125rem;
     line-height: 1.2;
@@ -98,11 +96,11 @@ a {
     pointer-events: none;
   }
   .btn-primary {
-    background: var(--color-berry);
+    background: linear-gradient(180deg, #d4423a 0%, var(--color-berry) 100%);
     color: var(--color-cream);
     box-shadow:
-      0 10px 30px -10px rgba(200, 54, 46, 0.8),
-      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      0 12px 28px -12px rgba(200, 54, 46, 0.9),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
   .btn-primary:hover {
     background: var(--color-berry-2);
@@ -137,8 +135,10 @@ a {
   }
 
   .card {
-    background: linear-gradient(180deg, rgba(30, 49, 96, 0.75), rgba(22, 38, 74, 0.75));
-    border: 1px solid rgba(255, 247, 236, 0.1);
+    background: rgba(17, 30, 58, 0.72);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 247, 236, 0.12);
     border-radius: var(--radius-card);
     box-shadow: 0 20px 50px -30px rgba(0, 0, 0, 0.8);
   }
@@ -147,7 +147,7 @@ a {
     width: 100%;
     min-height: 3.5rem;
     padding: 0.9rem 1.1rem;
-    border-radius: 1rem;
+    border-radius: 14px;
     background: rgba(255, 247, 236, 0.07);
     border: 1.5px solid rgba(255, 247, 236, 0.25);
     color: var(--color-cream);
@@ -205,13 +205,15 @@ a {
   0%,
   100% {
     box-shadow:
-      0 10px 30px -10px rgba(200, 54, 46, 0.8),
-      0 0 0 0 rgba(232, 183, 74, 0.55);
+      0 12px 28px -12px rgba(200, 54, 46, 0.9),
+      0 0 0 0 rgba(232, 183, 74, 0.5);
+    transform: scale(1);
   }
   50% {
     box-shadow:
-      0 10px 30px -10px rgba(200, 54, 46, 0.8),
-      0 0 0 14px rgba(232, 183, 74, 0);
+      0 12px 28px -12px rgba(200, 54, 46, 0.9),
+      0 0 0 12px rgba(232, 183, 74, 0);
+    transform: scale(1.015);
   }
 }
 .pulse {
@@ -236,197 +238,18 @@ a {
   animation: snow-fall linear infinite;
 }
 
-/* Lutin : clin d'œil / clignement, éclat de rire, grelot */
-@keyframes blink {
-  0%,
-  44%,
-  48%,
-  100% {
-    transform: scaleY(1);
-  }
-  46% {
-    transform: scaleY(0.08);
-  }
+/* Grain de caméra de surveillance */
+.cctv-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  animation: grain 0.5s steps(4) infinite;
 }
-@keyframes wink {
-  0%,
-  86%,
-  94%,
-  100% {
-    transform: scaleY(1);
-  }
-  88%,
-  92% {
-    transform: scaleY(0.08);
-  }
-}
-@keyframes laugh-head {
-  0%,
-  70%,
-  84%,
-  100% {
-    transform: rotate(0deg) translateY(0);
-  }
-  72%,
-  76%,
-  80% {
-    transform: rotate(-4deg) translateY(-3px);
-  }
-  74%,
-  78%,
-  82% {
-    transform: rotate(3deg) translateY(1px);
-  }
-}
-@keyframes laugh-show {
-  0%,
-  70%,
-  84%,
-  100% {
-    opacity: 0;
-  }
-  71%,
-  83% {
-    opacity: 1;
-  }
-}
-@keyframes laugh-hide {
-  0%,
-  70%,
-  84%,
-  100% {
-    opacity: 1;
-  }
-  71%,
-  83% {
-    opacity: 0;
-  }
-}
-@keyframes jingle {
-  0%,
-  70%,
-  86%,
-  100% {
-    transform: rotate(0deg);
-  }
-  73%,
-  79% {
-    transform: rotate(14deg);
-  }
-  76%,
-  82% {
-    transform: rotate(-12deg);
-  }
-}
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.35;
-  }
-}
-@keyframes paper-sway {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  50% {
-    transform: rotate(1.4deg);
-  }
-}
-
-.lutin .eye {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: blink 5.2s infinite;
-}
-.lutin .eye-right {
-  animation: wink 9s infinite;
-}
-.lutin .head {
-  transform-box: fill-box;
-  transform-origin: 50% 90%;
-  animation: laugh-head 9s infinite;
-}
-.lutin .laugh {
-  opacity: 0;
-  animation: laugh-show 9s infinite;
-}
-.lutin .calm {
-  animation: laugh-hide 9s infinite;
-}
-.lutin .bell {
-  transform-box: fill-box;
-  transform-origin: 50% 0%;
-  animation: jingle 9s infinite;
-}
-.tree-light {
-  animation: twinkle 2.6s ease-in-out infinite;
-}
-.paper {
-  transform-box: fill-box;
-  transform-origin: 50% 0%;
-  animation: paper-sway 5s ease-in-out infinite;
-}
-
-/* Lutin qui court dans la neige (écran d'attente) */
-@keyframes run-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-@keyframes leg-a {
-  0%,
-  100% {
-    transform: rotate(28deg);
-  }
-  50% {
-    transform: rotate(-28deg);
-  }
-}
-@keyframes leg-b {
-  0%,
-  100% {
-    transform: rotate(-28deg);
-  }
-  50% {
-    transform: rotate(28deg);
-  }
-}
-@keyframes ground-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-.runner .body-bob {
-  animation: run-bob 0.42s ease-in-out infinite;
-}
-.runner .leg-a,
-.runner .leg-b,
-.runner .arm-a,
-.runner .arm-b {
-  transform-box: fill-box;
-  transform-origin: 50% 0%;
-}
-.runner .leg-a,
-.runner .arm-b {
-  animation: leg-a 0.42s ease-in-out infinite;
-}
-.runner .leg-b,
-.runner .arm-a {
-  animation: leg-b 0.42s ease-in-out infinite;
-}
-.ground {
-  animation: ground-scroll 3.5s linear infinite;
+@keyframes grain {
+  0% { background-position: 0 0; }
+  25% { background-position: -40px 20px; }
+  50% { background-position: 30px -30px; }
+  75% { background-position: -20px -50px; }
+  100% { background-position: 0 0; }
 }
 
 /* Mode révélation */
@@ -489,7 +312,8 @@ a {
     scroll-behavior: auto !important;
   }
   .snow-layer,
-  .scanline {
+  .scanline,
+  .cctv-grain {
     display: none !important;
   }
   .alert-blink {

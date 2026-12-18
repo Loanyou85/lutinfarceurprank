@@ -1,4 +1,5 @@
 import { Logo } from "./Logo";
+import { PhotoBackground } from "./PhotoBackground";
 
 export const FLOW_STEPS = ["Compte", "Photo", "Lutin", "Bêtise", "Paiement", "Vidéo"] as const;
 export type FlowStep = (typeof FLOW_STEPS)[number];
@@ -8,9 +9,9 @@ export function FlowHeader({ step }: { step: FlowStep }) {
   const index = FLOW_STEPS.indexOf(step);
   const pct = Math.round(((index + 1) / FLOW_STEPS.length) * 100);
   return (
-    <header className="sticky top-0 z-30 border-b border-cream/10 bg-night/90 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-cream/10 bg-night/55 backdrop-blur-xl">
       <div className="mx-auto flex max-w-xl items-center justify-between px-4 pt-1.5">
-        <Logo compact />
+        <Logo />
         <p className="text-sm font-semibold text-cream/85" aria-hidden="true">
           {index + 1}/{FLOW_STEPS.length} · {step}
         </p>
@@ -38,5 +39,12 @@ export function FlowHeader({ step }: { step: FlowStep }) {
 }
 
 export function FlowMain({ children }: { children: React.ReactNode }) {
-  return <main className="relative z-10 mx-auto w-full max-w-xl px-4 pb-16 pt-5">{children}</main>;
+  return (
+    <>
+      <PhotoBackground variant="flou" />
+      <main id="contenu" className="relative z-10 mx-auto w-full max-w-xl px-4 pb-16 pt-5">
+        {children}
+      </main>
+    </>
+  );
 }

@@ -4,8 +4,8 @@ import { ManageCookiesButton } from "./CookieBanner";
 
 export function SiteFooter() {
   return (
-    <footer className="relative z-10 mt-16 border-t border-cream/10 bg-night/80">
-      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+    <footer className="relative z-10 mt-10 border-t border-cream/10">
+      <div className="mx-auto max-w-xl px-5 py-10">
         <p className="font-display text-lg">
           Lutin Farceur <span className="text-gold">Prank</span>
         </p>

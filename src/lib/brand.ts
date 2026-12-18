@@ -7,3 +7,13 @@ export const BRAND_ASSETS = {
 };
 
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "bonjour@lutinfarceurprank.fr";
+
+/**
+ * Fonds photo. Pour changer de photo : remplacer public/fond/accueil.webp,
+ * puis régénérer flou.webp et exemple-cctv.webp (voir README, « Changer la photo de fond »).
+ */
+export const BACKGROUNDS = {
+  accueil: "/fond/accueil.webp",
+  flou: "/fond/flou.webp",
+  exempleCctv: "/fond/exemple-cctv.webp",
+};

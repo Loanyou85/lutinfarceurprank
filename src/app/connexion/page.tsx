@@ -17,9 +17,7 @@ export default async function ConnexionPage({ searchParams }: PageProps<"/connex
     <>
       <FlowHeader step="Compte" />
       <FlowMain>
-        <div id="contenu">
-          <LoginForm next={next} linkError={linkError} />
-        </div>
+        <LoginForm next={next} linkError={linkError} />
       </FlowMain>
     </>
   );
