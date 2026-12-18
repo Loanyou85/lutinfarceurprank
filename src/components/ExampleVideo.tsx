@@ -30,7 +30,7 @@ export function ExampleVideo() {
       aria-label="Exemple : le salon filmé par la caméra de surveillance, le lutin assis sur le meuble"
       data-placeholder="media/exemple.mp4"
     >
-      <Image src={BACKGROUNDS.exempleCctv} alt="" fill sizes="(max-width: 640px) 90vw, 420px" className="object-cover" />
+      <Image src={BACKGROUNDS.exempleCctv} alt="" fill loading="eager" sizes="(max-width: 640px) 90vw, 420px" className="object-cover" />
       <div className="cctv-grain pointer-events-none absolute inset-0" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_50%,rgba(0,0,0,0.75)_100%)]" />
       <div className="pointer-events-none absolute inset-0 font-mono text-[12px] font-bold tracking-wider text-white/90 [text-shadow:0_1px_2px_#000]">

@@ -411,22 +411,50 @@ export async function deleteVideoPhotos(video: Pick<VideoRow, "id" | "room_photo
 
 const minutesAgo = (m: number) => new Date(Date.now() - m * 60_000).toISOString();
 
-export async function reconcileStuckJobs() {
-  const report = { queued: 0, generating: 0, editing: 0 };
+/**
+ * Relance tout ce qui est bloqué. Sans `videoId`, parcourt toutes les vidéos (tâche planifiée) ;
+ * avec, ne regarde que celle-ci (appelé par l'écran d'attente, ce qui évite de dépendre
+ * d'une tâche planifiée fréquente).
+ */
+export async function reconcileStuckJobs(videoId?: string) {
+  const report = { paidRestarted: 0, queued: 0, generating: 0, editing: 0 };
+  const scope = videoId ? [videoId] : null;
+
+  // 0. Payées (achat enregistré) mais restées en attente de paiement.
+  let waitingQ = db().from("videos").select("id, user_id").eq("status", "awaiting_payment").lt("updated_at", minutesAgo(3));
+  if (scope) waitingQ = waitingQ.in("id", scope);
+  const { data: waiting } = await waitingQ.limit(50);
+  for (const v of waiting ?? []) {
+    const { count } = await db().from("purchases").select("id", { count: "exact", head: true }).eq("video_id", v.id);
+    if (count && count > 0) {
+      report.paidRestarted++;
+      await payAndStart(v.user_id, v.id).catch((e) => console.error("[reconcile] payAndStart", v.id, e));
+    }
+  }
 
   // 1. Payées mais jamais soumises (plantage entre le débit et l'appel fal).
-  const { data: queued } = await db().from("videos").select("id").eq("status", "queued").lt("updated_at", minutesAgo(5));
+  let queuedQ = db().from("videos").select("id").eq("status", "queued").lt("updated_at", minutesAgo(5));
+  if (scope) queuedQ = queuedQ.in("id", scope);
+  const { data: queued } = await queuedQ;
   for (const v of queued ?? []) {
+    // Réservation atomique : la mise à jour rafraîchit updated_at (trigger), donc un second appel
+    // simultané ne trouve plus la ligne et ne soumet pas la vidéo deux fois.
+    const { data: claimed } = await db()
+      .from("videos")
+      .update({ status: "queued" })
+      .eq("id", v.id)
+      .eq("status", "queued")
+      .lt("updated_at", minutesAgo(5))
+      .select("id");
+    if (!claimed?.length) continue;
     report.queued++;
     await submitAttempt(v.id).catch((e) => console.error("[reconcile] queued", v.id, e));
   }
 
   // 2. Génération sans nouvelles depuis 15 min : on interroge fal.ai.
-  const { data: generating } = await db()
-    .from("videos")
-    .select("id")
-    .eq("status", "generating")
-    .lt("generation_started_at", minutesAgo(15));
+  let generatingQ = db().from("videos").select("id").eq("status", "generating").lt("generation_started_at", minutesAgo(15));
+  if (scope) generatingQ = generatingQ.in("id", scope);
+  const { data: generating } = await generatingQ;
   for (const v of generating ?? []) {
     report.generating++;
     const { data: attempt } = await db()
@@ -446,11 +474,9 @@ export async function reconcileStuckJobs() {
   }
 
   // 3. Montage sans réponse du worker depuis 15 min.
-  const { data: editing } = await db()
-    .from("videos")
-    .select("id")
-    .eq("status", "editing")
-    .lt("editing_started_at", minutesAgo(15));
+  let editingQ = db().from("videos").select("id").eq("status", "editing").lt("editing_started_at", minutesAgo(15));
+  if (scope) editingQ = editingQ.in("id", scope);
+  const { data: editing } = await editingQ;
   for (const v of editing ?? []) {
     report.editing++;
     await handleWorkerCallback({ videoId: v.id, ok: false, error: "le worker n'a pas répondu" });

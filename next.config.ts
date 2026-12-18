@@ -26,6 +26,7 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_HAS_EXAMPLE_POSTER: has("media/exemple.jpg"),
   },
   serverExternalPackages: ["sharp"],
+  images: { qualities: [50, 75, 80] },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

@@ -56,7 +56,7 @@ Déployez-le (Fly.io, Railway, Render…) avec les variables de `worker/.env.exa
 Test local d'un rendu : `node worker/src/render-cli.mjs entree.mp4 sortie/`.
 
 ### 5. Tâche de maintenance
-`vercel.json` appelle `/api/cron/maintenance` toutes les 10 minutes (plan Vercel Pro requis pour cette fréquence ; sinon, utilisez un cron externe avec `Authorization: Bearer $CRON_SECRET`). Cette tâche :
+`vercel.json` appelle `/api/cron/maintenance` une fois par jour, ce qui est compatible avec le plan Vercel gratuit (le plan gratuit refuse le déploiement si la fréquence est plus élevée). Les vidéos bloquées sont aussi relancées en direct par l'écran d'attente. Avec Vercel Pro, vous pouvez passer à `*/10 * * * *`. Cette tâche :
 - relance les générations bloquées ;
 - supprime les photos (48 h après livraison, 1 h après échec, 24 h si parcours abandonné) ;
 - supprime les vidéos après 30 jours.
@@ -70,9 +70,9 @@ Complétez les mentions entre crochets surlignées dans `/mentions-legales`, `/c
 | `public/fond/accueil.webp` | Photo de fond nette de l'accueil (portrait, ≥ 1080 px de large conseillé) |
 | `public/fond/flou.webp` | Même photo, en petit (le flou est appliqué en CSS) |
 | `public/fond/exemple-cctv.webp` | Image affichée tant qu'il n'y a pas de vidéo d'exemple |
-| `public/exemple.mp4` (+ `exemple-poster.jpg`) | Vidéo d'exemple de l'accueil, détectée automatiquement |
-| `public/logo.svg` | Logo, détecté automatiquement (sinon logo texte) |
-| `public/hero.png` | Emplacement réservé |
+| `public/media/exemple.mp4` (+ `public/media/exemple.jpg`) | Vidéo d'exemple de l'accueil, détectée automatiquement |
+| `public/brand/logo.svg` | Logo, détecté automatiquement (sinon logo texte) |
+| `public/illustrations/hero.png` | Emplacement réservé |
 
 Après l'ajout d'un fichier détecté automatiquement, relancez `npm run dev` ou `npm run build`.
 
