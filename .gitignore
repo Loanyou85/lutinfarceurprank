@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+worker/node_modules/
+worker/assets/sfx/*.wav
+worker/tmp/

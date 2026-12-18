@@ -1,0 +1,16 @@
+{
+  "name": "lutin-farceur-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Montage ffmpeg « caméra de surveillance » pour Lutin Farceur Prank",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "sfx": "sh scripts/generate-sfx.sh",
+    "render": "node src/render-cli.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1"
+  }
+}
