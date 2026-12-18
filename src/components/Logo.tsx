@@ -12,8 +12,8 @@ export function Logo({ href = "/" }: { href?: string; compact?: boolean }) {
         // eslint-disable-next-line @next/next/no-img-element
         <img src={BRAND_ASSETS.logo} alt="" className="h-10 w-auto" />
       ) : (
-        <span className="font-display text-[1.15rem] leading-none font-semibold tracking-tight">
-          Lutin Farceur <span className="text-gold">Prank</span>
+        <span className="text-[17px] font-bold leading-none tracking-[-0.03em]">
+          Lutin Farceur <span className="text-white/55">Prank</span>
         </span>
       )}
     </Link>

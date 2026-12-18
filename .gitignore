@@ -10,3 +10,4 @@ next-env.d.ts
 worker/node_modules/
 worker/assets/sfx/*.wav
 worker/tmp/
+!.env.example

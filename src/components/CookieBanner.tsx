@@ -92,7 +92,7 @@ export function CookieBanner() {
         >
           <div className="card mx-auto max-w-xl bg-night-2 p-4 shadow-2xl sm:p-5">
             <p id="cookie-title" className="font-display text-lg">Un petit cookie ? 🍪</p>
-            <p className="mt-1 text-[0.92rem] leading-snug text-cream/85">
+            <p className="mt-1 text-[0.92rem] leading-snug text-white/85">
               Nous aimerions mesurer l&apos;audience du site pour l&apos;améliorer. Rien n&apos;est activé sans votre
               accord, et le site marche parfaitement si vous refusez.{" "}
               <Link href="/cookies" className="link">En savoir plus</Link>

@@ -28,9 +28,9 @@ export default async function PaiementPage({ params, searchParams }: PageProps<"
     <>
       <FlowHeader step="Paiement" />
       <FlowMain>
-        <h1 className="text-[1.75rem] font-semibold">Votre vidéo</h1>
+        <h1 className="text-[1.75rem] font-bold">Votre vidéo</h1>
         {sp.annule && (
-          <p className="mt-3 rounded-2xl bg-cream/10 p-3 text-[0.95rem]">Paiement annulé : rien n&apos;a été débité.</p>
+          <p className="mt-3 rounded-2xl bg-white/10 p-3 text-[0.95rem]">Paiement annulé : rien n&apos;a été débité.</p>
         )}
 
         {/* Récapitulatif : la photo + la bêtise */}
@@ -40,9 +40,9 @@ export default async function PaiementPage({ params, searchParams }: PageProps<"
             <img src={photo} alt="Votre photo de la pièce" className="h-28 w-24 flex-none rounded-xl object-cover" />
           )}
           <div className="min-w-0 flex-1 py-1">
-            <p className="text-sm font-bold uppercase tracking-wider text-gold">La bêtise</p>
+            <p className="text-[13px] font-medium text-white/55">La bêtise</p>
             <p className="mt-0.5 font-semibold leading-snug">{mischief}</p>
-            <p className="mt-1 text-sm text-cream/75">{video.borrow_mascot ? "Avec notre lutin prêté" : "Avec votre lutin"}</p>
+            <p className="mt-1 text-sm text-white/75">{video.borrow_mascot ? "Avec notre lutin prêté" : "Avec votre lutin"}</p>
             <div className="mt-1 flex gap-4 text-sm">
               <Link href={`/creer/${id}/photo`} className="inline-flex min-h-10 items-center underline">Changer la photo</Link>
               <Link href={`/creer/${id}/betise`} className="inline-flex min-h-10 items-center underline">Changer la bêtise</Link>

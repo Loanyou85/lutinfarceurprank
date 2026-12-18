@@ -64,12 +64,15 @@ export default function HomePage() {
       <Snow density={0.6} />
       <SiteHeader />
       <main id="contenu" className="relative z-10">
-        {/* ───────── Héros : la photo est l'illustration ───────── */}
-        <section className="mx-auto flex min-h-[calc(100svh-3.75rem)] max-w-xl flex-col px-5 pb-6 pt-3 text-center">
-          <h1 className="fade-up text-[2.4rem] font-semibold [text-shadow:0_2px_18px_rgba(0,0,0,0.45)] sm:text-6xl">
+        {/* ───────── Héros : la photo du lutin en fond ───────── */}
+        <section className="mx-auto flex min-h-[calc(100svh-3.75rem)] max-w-xl flex-col px-5 pb-7 pt-4">
+          <p className="fade-up inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-black/40 px-3.5 py-1.5 text-[13px] font-medium text-white/85 backdrop-blur-md">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#ff3b30]" aria-hidden="true" /> Caméra de surveillance · Spécial Noël 🎄
+          </p>
+          <h1 className="fade-up mt-4 text-[2.6rem] font-bold leading-[1.04] tracking-[-0.055em] [text-shadow:0_2px_24px_rgba(0,0,0,0.5)]">
             Cette nuit, votre lutin a été filmé.
           </h1>
-          <p className="fade-up mx-auto mt-3 max-w-[36ch] text-[1.05rem] text-cream/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.6)]" style={{ animationDelay: "80ms" }}>
+          <p className="fade-up mt-3 max-w-[34ch] text-[1.05rem] font-medium leading-[1.55] text-white/85 [text-shadow:0_1px_12px_rgba(0,0,0,0.7)]" style={{ animationDelay: "80ms" }}>
             Prenez votre salon en photo, choisissez sa bêtise : on vous livre la vidéo de la caméra de surveillance pour
             le réveil des enfants.
           </p>
@@ -79,25 +82,25 @@ export default function HomePage() {
           <Link href="/creer" prefetch={false} className="btn btn-primary btn-lg pulse w-full">
             <span aria-hidden="true">🎄</span> Générer ma vidéo du lutin
           </Link>
-          <p className="mt-3 text-[0.95rem] text-cream/85">
+          <p className="mt-3 text-center text-[14px] font-medium text-white/70">
             Prête en 3 à 10 min · dès {pricePerVideo(PACKS[2])} la vidéo · sans application
           </p>
         </section>
 
         {/* ───────── Contenu, sur un panneau qui glisse par-dessus la photo ───────── */}
-        <div className="rounded-t-[1.75rem] border-t border-cream/10 bg-night/85 backdrop-blur-xl">
+        <div className="rounded-t-[1.75rem] border-t border-white/10 bg-black/85 backdrop-blur-2xl">
           <section aria-labelledby="comment" className="mx-auto max-w-xl px-5 pb-6 pt-10">
-            <h2 id="comment" className="text-[1.9rem] font-semibold">Comment ça marche</h2>
+            <h2 id="comment" className="text-[1.875rem] font-bold leading-[1.1] tracking-[-0.04em]">Comment ça marche</h2>
             <ol className="mt-6 space-y-3">
               {STEPS.map(({ icon, title, text }, i) => (
                 <li key={title} className="card flex gap-4 p-4">
-                  <div className="flex h-14 w-14 flex-none items-center justify-center rounded-2xl bg-cream/10 text-[1.7rem]" aria-hidden="true">
+                  <div className="flex h-12 w-12 flex-none items-center justify-center rounded-xl border border-white/10 bg-white/[0.06] text-[1.5rem]" aria-hidden="true">
                     {icon}
                   </div>
                   <div>
-                    <p className="text-[0.8rem] font-bold uppercase tracking-wider text-gold">Étape {i + 1}</p>
-                    <h3 className="text-lg font-semibold">{title}</h3>
-                    <p className="mt-0.5 text-[0.98rem] text-cream/80">{text}</p>
+                    <p className="text-[13px] font-medium text-white/50">Étape {i + 1}</p>
+                    <h3 className="text-[17px] font-bold tracking-[-0.01em]">{title}</h3>
+                    <p className="mt-1 text-[15px] leading-[1.55] text-white/65">{text}</p>
                   </div>
                 </li>
               ))}
@@ -105,32 +108,32 @@ export default function HomePage() {
           </section>
 
           <section aria-labelledby="exemple" className="mx-auto max-w-xl px-5 py-8">
-            <h2 id="exemple" className="text-[1.9rem] font-semibold">Ce que voient les enfants au réveil</h2>
-            <p className="mt-1 text-cream/80">Votre pièce, votre lutin, une caméra qui a tout enregistré.</p>
+            <h2 id="exemple" className="text-[1.875rem] font-bold leading-[1.1] tracking-[-0.04em]">Ce que voient les enfants au réveil</h2>
+            <p className="mt-1 text-white/65">Votre pièce, votre lutin, une caméra qui a tout enregistré.</p>
             <div className="mt-5">
               <ExampleVideo />
             </div>
           </section>
 
           <section aria-labelledby="offres" className="mx-auto max-w-xl px-5 py-8">
-            <h2 id="offres" className="text-[1.9rem] font-semibold">Les offres</h2>
-            <p className="mt-1 text-cream/80">Prix TTC, paiement unique, sans abonnement. Les crédits restent sur votre compte.</p>
+            <h2 id="offres" className="text-[1.875rem] font-bold leading-[1.1] tracking-[-0.04em]">Les offres</h2>
+            <p className="mt-1 text-white/65">Prix TTC, paiement unique, sans abonnement. Les crédits restent sur votre compte.</p>
             <ul className="mt-6 space-y-4">
               {PACKS.map((pack) => {
                 const featured = Boolean(pack.badge);
                 return (
-                  <li key={pack.id} className={`card relative p-5 ${featured ? "border-2 !border-gold" : ""}`}>
+                  <li key={pack.id} className={`card relative p-5 ${featured ? "!border-white/40 !bg-white/[0.09]" : ""}`}>
                     {pack.badge && (
-                      <span className="absolute -top-3 left-5 rounded-lg bg-gold px-2.5 py-0.5 text-sm font-bold text-night">
+                      <span className="absolute -top-3 left-5 rounded-full bg-berry px-3 py-0.5 text-[13px] font-semibold text-white">
                         {pack.badge}
                       </span>
                     )}
                     <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="text-xl font-semibold">{pack.name}</h3>
-                      <p className="font-display text-[1.75rem] font-semibold">{formatEuros(pack.priceCents)}</p>
+                      <h3 className="text-[19px] font-bold tracking-[-0.02em]">{pack.name}</h3>
+                      <p className="text-[1.6rem] font-bold tracking-[-0.04em]">{formatEuros(pack.priceCents)}</p>
                     </div>
-                    <p className="mt-1 text-cream/80">{pack.description}</p>
-                    {pack.credits > 1 && <p className="text-sm text-cream/65">soit {pricePerVideo(pack)} la vidéo</p>}
+                    <p className="mt-1 text-white/65">{pack.description}</p>
+                    {pack.credits > 1 && <p className="text-sm text-white/50">soit {pricePerVideo(pack)} la vidéo</p>}
                     <ChoosePackLink pack={pack.id} className={`btn btn-block mt-4 ${featured ? "btn-gold" : "btn-ghost"}`}>
                       Choisir
                     </ChoosePackLink>
@@ -141,21 +144,21 @@ export default function HomePage() {
           </section>
 
           <section aria-labelledby="faq" className="mx-auto max-w-xl px-5 py-8">
-            <h2 id="faq" className="text-[1.9rem] font-semibold">Questions fréquentes</h2>
+            <h2 id="faq" className="text-[1.875rem] font-bold leading-[1.1] tracking-[-0.04em]">Questions fréquentes</h2>
             <div className="mt-5 space-y-2.5">
               {FAQ.map(({ q, a }) => (
                 <details key={q} className="card px-4">
-                  <summary className="flex min-h-14 items-center justify-between gap-4 py-3 text-[1.05rem] font-semibold">
+                  <summary className="flex min-h-14 items-center justify-between gap-4 py-3 text-[16px] font-semibold tracking-[-0.01em]">
                     {q}
                     <svg className="chevron h-5 w-5 flex-none transition-transform" viewBox="0 0 20 20" aria-hidden="true">
                       <path d="M5 8l5 5 5-5" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" />
                     </svg>
                   </summary>
-                  <p className="pb-4 text-cream/85">{a}</p>
+                  <p className="pb-4 text-white/75">{a}</p>
                 </details>
               ))}
             </div>
-            <p className="mt-5 text-cream/75">
+            <p className="mt-5 text-white/60">
               Une autre question ?{" "}
               <a className="link" href={`mailto:${CONTACT_EMAIL}`}>
                 Écrivez-nous
@@ -164,7 +167,7 @@ export default function HomePage() {
           </section>
 
           <section className="mx-auto max-w-xl px-5 pb-4 pt-6 text-center">
-            <p className="font-display text-2xl">Les enfants dorment ? C&apos;est le moment.</p>
+            <p className="text-[1.6rem] font-bold tracking-[-0.04em]">Les enfants dorment ? C&apos;est le moment.</p>
             <Link href="/creer" prefetch={false} className="btn btn-primary btn-lg mt-4 w-full">
               <span aria-hidden="true">🎄</span> Générer ma vidéo du lutin
             </Link>

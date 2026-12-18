@@ -43,7 +43,7 @@ export function MischiefForm({ videoId, initialPreset, initialCustom }: { videoI
                 aria-pressed={selected}
                 onClick={() => setPreset(selected ? null : m.id)}
                 className={`flex min-h-[96px] flex-col items-start justify-between rounded-2xl border-2 p-3.5 text-left text-[0.98rem] font-semibold leading-snug transition-colors ${
-                  selected ? "border-gold bg-gold/15" : "border-cream/15 bg-night/55 backdrop-blur-md"
+                  selected ? "border-white/80 bg-white/[0.12]" : "border-white/12 bg-black/45 backdrop-blur-md"
                 }`}
               >
                 <span className="text-2xl" aria-hidden="true">{m.emoji}</span>
@@ -56,7 +56,7 @@ export function MischiefForm({ videoId, initialPreset, initialCustom }: { videoI
 
       <div>
         <label htmlFor="custom" className="block font-semibold">
-          Décrivez sa bêtise <span className="font-normal text-cream/70">(facultatif)</span>
+          Décrivez sa bêtise <span className="font-normal text-white/70">(facultatif)</span>
         </label>
         <textarea
           id="custom"
@@ -66,7 +66,7 @@ export function MischiefForm({ videoId, initialPreset, initialCustom }: { videoI
           value={custom}
           onChange={(e) => setCustom(e.target.value)}
         />
-        <p className="mt-1 text-right text-sm text-cream/65" aria-live="polite">
+        <p className="mt-1 text-right text-sm text-white/65" aria-live="polite">
           {custom.length}/{MISCHIEF_CUSTOM_MAX}
         </p>
       </div>

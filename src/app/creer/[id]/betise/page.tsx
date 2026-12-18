@@ -17,8 +17,8 @@ export default async function BetisePage({ params }: PageProps<"/creer/[id]/beti
     <>
       <FlowHeader step="Bêtise" />
       <FlowMain>
-        <h1 className="text-[1.75rem] font-semibold">Que fait votre lutin cette nuit&nbsp;?</h1>
-        <p className="mb-5 mt-1 text-cream/85">Un tap suffit.</p>
+        <h1 className="text-[1.75rem] font-bold">Que fait votre lutin cette nuit&nbsp;?</h1>
+        <p className="mb-5 mt-1 text-white/85">Un tap suffit.</p>
         <MischiefForm videoId={video.id} initialPreset={video.mischief_preset} initialCustom={video.mischief_custom} />
       </FlowMain>
     </>

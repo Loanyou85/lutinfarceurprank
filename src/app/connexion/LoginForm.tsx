@@ -54,10 +54,10 @@ export function LoginForm({ next, linkError }: { next: string; linkError: boolea
     return (
       <section aria-labelledby="titre" className="fade-up">
         <p className="text-5xl" aria-hidden="true">📬</p>
-        <h1 id="titre" className="mt-3 text-3xl font-semibold">Regardez vos emails</h1>
-        <p className="mt-2 text-lg text-cream/85">
-          Nous avons envoyé un lien de connexion à <strong className="text-cream">{email}</strong>. Touchez-le, de
-          préférence <strong className="text-cream">sur ce téléphone</strong>.
+        <h1 id="titre" className="mt-3 text-3xl font-bold">Regardez vos emails</h1>
+        <p className="mt-2 text-lg text-white/85">
+          Nous avons envoyé un lien de connexion à <strong className="text-white">{email}</strong>. Touchez-le, de
+          préférence <strong className="text-white">sur ce téléphone</strong>.
         </p>
 
         <form onSubmit={verifyCode} className="card mt-6 p-5">
@@ -81,16 +81,16 @@ export function LoginForm({ next, linkError }: { next: string; linkError: boolea
         </form>
 
         {error && (
-          <p role="alert" className="mt-4 rounded-2xl bg-berry/20 p-4 text-cream">
+          <p role="alert" className="mt-4 rounded-2xl bg-berry/20 p-4 text-white">
             {error}
           </p>
         )}
 
-        <div className="mt-6 space-y-1 text-cream/80">
+        <div className="mt-6 space-y-1 text-white/80">
           <p>Rien reçu ? Pensez à regarder dans les courriers indésirables.</p>
           <button
             type="button"
-            className="inline-flex min-h-12 items-center font-semibold text-gold underline disabled:text-cream/50 disabled:no-underline"
+            className="inline-flex min-h-12 items-center font-semibold text-white underline disabled:text-white/50 disabled:no-underline"
             onClick={() => sendLink()}
             disabled={cooldown > 0 || busy}
           >
@@ -107,8 +107,8 @@ export function LoginForm({ next, linkError }: { next: string; linkError: boolea
 
   return (
     <section aria-labelledby="titre" className="fade-up">
-      <h1 id="titre" className="text-3xl font-semibold">Où vous envoyer la vidéo&nbsp;?</h1>
-      <p className="mt-2 text-lg text-cream/85">
+      <h1 id="titre" className="text-3xl font-bold">Où vous envoyer la vidéo&nbsp;?</h1>
+      <p className="mt-2 text-lg text-white/85">
         Pas de mot de passe : on vous envoie un lien de connexion, et un email quand la vidéo est prête.
       </p>
 
@@ -147,7 +147,7 @@ export function LoginForm({ next, linkError }: { next: string; linkError: boolea
         </label>
 
         {error && (
-          <p role="alert" className="rounded-2xl bg-berry/20 p-4 text-cream">
+          <p role="alert" className="rounded-2xl bg-berry/20 p-4 text-white">
             {error}
           </p>
         )}

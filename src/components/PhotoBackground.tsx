@@ -9,7 +9,7 @@ import { BACKGROUNDS } from "@/lib/brand";
 export function PhotoBackground({ variant }: { variant: "net" | "flou" }) {
   const net = variant === "net";
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-night">
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-black">
       <Image
         src={net ? BACKGROUNDS.accueil : BACKGROUNDS.flou}
         alt=""
@@ -20,9 +20,9 @@ export function PhotoBackground({ variant }: { variant: "net" | "flou" }) {
         className={net ? "object-cover object-[35%_center]" : "scale-110 object-cover blur-2xl"}
       />
       {net ? (
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,27,51,0.88)_0%,rgba(15,27,51,0.35)_32%,rgba(15,27,51,0.15)_55%,rgba(15,27,51,0.85)_88%,#0f1b33_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.85)_0%,rgba(0,0,0,0.35)_34%,rgba(0,0,0,0.1)_55%,rgba(0,0,0,0.8)_86%,#000_100%)]" />
       ) : (
-        <div className="absolute inset-0 bg-night/60" />
+        <div className="absolute inset-0 bg-black/65" />
       )}
     </div>
   );

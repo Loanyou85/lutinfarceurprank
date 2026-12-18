@@ -16,8 +16,8 @@ export default async function PhotoPage({ params }: PageProps<"/creer/[id]/photo
     <>
       <FlowHeader step="Photo" />
       <FlowMain>
-        <h1 className="text-[1.75rem] font-semibold">Photographiez la pièce</h1>
-        <p className="mb-4 mt-1 text-cream/85">Une seule photo : c&apos;est le décor de la vidéo.</p>
+        <h1 className="text-[1.75rem] font-bold">Photographiez la pièce</h1>
+        <p className="mb-4 mt-1 text-white/85">Une seule photo : c&apos;est le décor de la vidéo.</p>
         <CameraStep
           videoId={video.id}
           kind="room"

@@ -8,7 +8,7 @@ export function SiteHeader() {
       <Link
         href="/mes-videos"
         prefetch={false}
-        className="inline-flex min-h-11 items-center rounded-xl border border-cream/15 bg-cream/5 px-3.5 text-[0.95rem] font-semibold text-cream hover:bg-cream/10"
+        className="inline-flex min-h-11 items-center rounded-full bg-white/[0.16] px-4 text-[15px] font-medium text-white backdrop-blur-md hover:bg-white/[0.22]"
       >
         Mes vidéos
       </Link>

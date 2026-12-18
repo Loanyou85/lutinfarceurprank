@@ -195,17 +195,17 @@ export function CameraStep({
             aria-label="Aperçu de la caméra"
           />
           {state.name === "starting" && (
-            <div className="flex h-[45svh] items-center justify-center text-cream/80">Ouverture de la caméra…</div>
+            <div className="flex h-[45svh] items-center justify-center text-white/80">Ouverture de la caméra…</div>
           )}
           {photoUrl && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={photoUrl} alt="Votre photo" className="block max-h-[58svh] w-full object-contain" />
           )}
           {state.name === "checking" && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-night/70 text-center backdrop-blur-sm" role="status">
-              <span className="spin h-10 w-10 rounded-full border-4 border-cream/20 border-t-gold" aria-hidden="true" />
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/70 text-center backdrop-blur-sm" role="status">
+              <span className="spin h-10 w-10 rounded-full border-4 border-white/20 border-t-white" aria-hidden="true" />
               <p className="text-lg font-semibold">Vérification de la photo…</p>
-              <p className="text-sm text-cream/80">Netteté, lumière, personne dans le champ{kind === "room" && !borrow ? ", lutin visible" : ""}</p>
+              <p className="text-sm text-white/80">Netteté, lumière, personne dans le champ{kind === "room" && !borrow ? ", lutin visible" : ""}</p>
             </div>
           )}
         </div>
@@ -217,12 +217,12 @@ export function CameraStep({
           <button
             type="button"
             onClick={capture}
-            className="flex h-[78px] w-[78px] items-center justify-center rounded-full border-4 border-cream bg-transparent active:scale-95"
+            className="flex h-[78px] w-[78px] items-center justify-center rounded-full border-4 border-white bg-transparent active:scale-95"
             aria-label="Prendre la photo"
           >
-            <span className="h-[60px] w-[60px] rounded-full bg-cream" />
+            <span className="h-[60px] w-[60px] rounded-full bg-white" />
           </button>
-          <span className="text-sm text-cream/75">Prendre la photo</span>
+          <span className="text-sm text-white/75">Prendre la photo</span>
         </div>
       )}
 
@@ -242,7 +242,7 @@ export function CameraStep({
           {state.problems.map((p) => (
             <div key={p.code} className="rounded-2xl border border-berry/50 bg-berry/15 p-4">
               <p className="font-semibold">{p.title}</p>
-              <p className="mt-0.5 text-cream/85">{p.hint}</p>
+              <p className="mt-0.5 text-white/85">{p.hint}</p>
             </div>
           ))}
           <button type="button" className="btn btn-primary btn-block" onClick={retake}>
@@ -265,16 +265,16 @@ export function CameraStep({
         <div className="card space-y-4 p-5" role="alert">
           {state.reason === "inapp" ? (
             <>
-              <p className="font-display text-2xl">Ouvrez ce lien dans Safari ou Chrome</p>
-              <p className="text-cream/85">
+              <p className="text-[1.4rem] font-bold tracking-[-0.03em]">Ouvrez ce lien dans Safari ou Chrome</p>
+              <p className="text-white/85">
                 L&apos;application dans laquelle vous êtes (Instagram, TikTok…) bloque la caméra. Touchez <strong>•••</strong> en
                 haut de l&apos;écran puis <strong>« Ouvrir dans le navigateur »</strong>, ou copiez le lien.
               </p>
             </>
           ) : state.reason === "denied" ? (
             <>
-              <p className="font-display text-2xl">La caméra est bloquée</p>
-              <p className="text-cream/85">
+              <p className="text-[1.4rem] font-bold tracking-[-0.03em]">La caméra est bloquée</p>
+              <p className="text-white/85">
                 Autorisez l&apos;accès à la caméra pour ce site (icône 🔒 ou « aA » dans la barre d&apos;adresse), puis
                 réessayez. Sinon, ouvrez ce lien dans Safari ou Chrome.
               </p>
@@ -282,14 +282,14 @@ export function CameraStep({
             </>
           ) : (
             <>
-              <p className="font-display text-2xl">Ouvrez ce lien dans Safari ou Chrome</p>
-              <p className="text-cream/85">Ce navigateur ne permet pas d&apos;ouvrir la caméra dans la page.</p>
+              <p className="text-[1.4rem] font-bold tracking-[-0.03em]">Ouvrez ce lien dans Safari ou Chrome</p>
+              <p className="text-white/85">Ce navigateur ne permet pas d&apos;ouvrir la caméra dans la page.</p>
             </>
           )}
           <button type="button" className="btn btn-gold btn-block" onClick={copyLink}>
             {copied ? "Lien copié ✓" : "Copier le lien"}
           </button>
-          <button type="button" className="inline-flex min-h-12 w-full items-center justify-center text-[0.95rem] text-cream/80 underline" onClick={() => fileInput.current?.click()}>
+          <button type="button" className="inline-flex min-h-12 w-full items-center justify-center text-[0.95rem] text-white/80 underline" onClick={() => fileInput.current?.click()}>
             En dernier recours : utiliser l&apos;appareil photo du téléphone
           </button>
           <input ref={fileInput} type="file" accept="image/*" capture="environment" className="hidden" onChange={onFile} />
@@ -300,14 +300,14 @@ export function CameraStep({
       {kind === "room" && (state.name === "live" || state.name === "starting" || state.name === "preview" || state.name === "rejected") && (
         <div className="text-center">
           {borrow ? (
-            <p className="inline-flex flex-wrap items-center justify-center gap-x-2 rounded-xl bg-fir/70 px-4 py-2.5 text-[0.95rem]">
+            <p className="inline-flex flex-wrap items-center justify-center gap-x-2 rounded-xl bg-white/[0.12] px-4 py-2.5 text-[0.95rem]">
               ✓ On vous prête notre lutin pour la vidéo.
               <button type="button" className="min-h-10 font-semibold underline" onClick={() => setBorrow(false)}>
                 Annuler
               </button>
             </p>
           ) : (
-            <button type="button" className="inline-flex min-h-12 items-center text-[0.98rem] text-cream/85 underline underline-offset-4" onClick={() => setBorrow(true)}>
+            <button type="button" className="inline-flex min-h-12 items-center text-[0.98rem] text-white/85 underline underline-offset-4" onClick={() => setBorrow(true)}>
               Pas de lutin à la maison ? On vous prête le nôtre
             </button>
           )}

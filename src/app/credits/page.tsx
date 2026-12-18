@@ -14,11 +14,11 @@ export default async function CreditsPage({ searchParams }: PageProps<"/credits"
     <>
       <SiteHeader />
       <FlowMain>
-        <h1 className="text-[1.75rem] font-semibold">Acheter des crédits</h1>
-        <p className="mt-1 text-cream/85">
+        <h1 className="text-[1.75rem] font-bold">Acheter des crédits</h1>
+        <p className="mt-1 text-white/85">
           Vous avez {profile?.credits ?? 0} crédit{(profile?.credits ?? 0) > 1 ? "s" : ""}. 1 crédit = 1 vidéo livrée.
         </p>
-        {sp.annule && <p className="mt-3 rounded-2xl bg-cream/10 p-3 text-[0.95rem]">Paiement annulé : rien n&apos;a été débité.</p>}
+        {sp.annule && <p className="mt-3 rounded-2xl bg-white/10 p-3 text-[0.95rem]">Paiement annulé : rien n&apos;a été débité.</p>}
         <div className="mt-6">
           <PayPanel videoId={null} credits={0} />
         </div>

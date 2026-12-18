@@ -9,10 +9,10 @@ export function FlowHeader({ step }: { step: FlowStep }) {
   const index = FLOW_STEPS.indexOf(step);
   const pct = Math.round(((index + 1) / FLOW_STEPS.length) * 100);
   return (
-    <header className="sticky top-0 z-30 border-b border-cream/10 bg-night/55 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-white/10 bg-black/55 backdrop-blur-xl">
       <div className="mx-auto flex max-w-xl items-center justify-between px-4 pt-1.5">
         <Logo />
-        <p className="text-sm font-semibold text-cream/85" aria-hidden="true">
+        <p className="text-sm font-semibold text-white/85" aria-hidden="true">
           {index + 1}/{FLOW_STEPS.length} · {step}
         </p>
       </div>
@@ -28,7 +28,7 @@ export function FlowHeader({ step }: { step: FlowStep }) {
           {FLOW_STEPS.map((s, i) => (
             <span
               key={s}
-              className={`h-1.5 flex-1 rounded-full transition-colors ${i <= index ? "bg-gold" : "bg-cream/15"}`}
+              className={`h-1.5 flex-1 rounded-full transition-colors ${i <= index ? "bg-white" : "bg-white/15"}`}
             />
           ))}
         </div>

@@ -18,9 +18,9 @@ export default async function LutinPage({ params }: PageProps<"/creer/[id]/lutin
     <>
       <FlowHeader step="Lutin" />
       <FlowMain>
-        <p className="text-sm font-bold uppercase tracking-wider text-gold">Facultatif · recommandé</p>
-        <h1 className="mt-1 text-[1.75rem] font-semibold">Un gros plan de votre lutin</h1>
-        <p className="mb-4 mt-1 text-cream/85">Pour une ressemblance parfaite, prenez votre lutin en photo de près.</p>
+        <p className="text-[13px] font-medium text-white/55">Facultatif · recommandé</p>
+        <h1 className="mt-1 text-[1.75rem] font-bold">Un gros plan de votre lutin</h1>
+        <p className="mb-4 mt-1 text-white/85">Pour une ressemblance parfaite, prenez votre lutin en photo de près.</p>
         <CameraStep videoId={video.id} kind="elf" nextHref={`/creer/${video.id}/betise`} skipHref={`/creer/${video.id}/betise`} />
       </FlowMain>
     </>
